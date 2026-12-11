@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Партнёры - Мастер пол{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Партнёры</h2>
+    <a href="{% url 'add_partner' %}" class="btn">+ Добавить партнёра</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Тип</th>
+                <th>Наименование</th>
+                <th>Юридический адрес</th>
+                <th>ИНН</th>
+                <th>Директор</th>
+                <th>Рейтинг</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for partner in partners %}
+            <tr>
+                <td>{{ partner.type }}</td>
+                <td>{{ partner.name }}</td>
+                <td>{{ partner.legal_address }}</td>
+                <td>{{ partner.inn }}</td>
+                <td>{{ partner.director }}</td>
+                <td>{{ partner.rating }}</td>
+                <td>
+                    <a href="#" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Изменить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-secondary);">Партнёры не найдены. Добавьте первого партнёра.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if stats %}
+<div class="card">
+    <h3 style="color: var(--heading); margin-bottom: 15px;">Статистика</h3>
+    <p>Всего партнёров: <strong>{{ stats.total }}</strong></p>
+    <p>Всего заявок: <strong>{{ stats.total_orders }}</strong></p>
+</div>
+{% endif %}
+{% endblock %}

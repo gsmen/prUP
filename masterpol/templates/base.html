@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мастер пол{% endblock %}</title>
+    <style>
+        /* Палитра из руководства по стилю */
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-secondary: #E0F7FA;
+            --accent: #00B8D4;
+            --accent-hover: #7FFFD4;
+            --heading: #006064;
+            --secondary-element: #B2DFDB;
+            --text-main: #263238;
+            --text-secondary: #78909C;
+            --border: #CFD8DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-main);
+            color:8909C;
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 15px 30px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: var(--heading);
+            font-size: 24px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--secondary-element);
+            color: var(--heading);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            color: var(--heading);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-element);
+            color: var(--heading);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        /* Сообщения */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 20px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: var(--bg-secondary);
+            color: var(--heading);
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Карточки */
+        .card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-main);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--heading);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Заголовки страниц */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .page-header h2 {
+            color: var(--heading);
+            font-size: 28px;
+        }
+
+        /* Формы */
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(0, 184, 212, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--heading);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Мастер пол</h1>
+        <nav>
+            <a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Главная</a>
+            <a href="{% url 'partners_list' %}" class="{% if '/partners/' in request.path %}active{% endif %}">Партнёры</a>
+            <a href="{% url 'orders_list' %}" class="{% if '/orders/' in request.path %}active{% endif %}">Заявки</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</</html>
